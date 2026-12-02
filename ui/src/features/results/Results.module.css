@@ -1,0 +1,24 @@
+.wrap { display: grid; gap: var(--space-7); }
+.tableWrap { display: grid; gap: var(--space-3); overflow-x: auto; min-width: 0; max-width: 100%; }
+.table { border-collapse: collapse; width: 100%; min-width: 46rem; }
+.table caption { text-align: left; color: var(--ink-3); font-size: var(--step--1); padding-bottom: var(--space-3); }
+.table th, .table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); text-align: left; }
+.table thead th { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.table thead th:global(.num) { text-align: right; }
+.table tbody th { font-weight: 600; }
+.table td:global(.num) { text-align: right; white-space: nowrap; font-size: var(--step-1); }
+.ours { background: var(--fresh-tint); }
+.ours th { color: var(--fresh); }
+.sub th { font-weight: 400; color: var(--ink-2); padding-left: var(--space-5); }
+.toggle { justify-self: start; background: none; border: 0; padding: var(--space-1) 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 600; }
+.bars { margin: 0; display: grid; gap: var(--space-4); max-width: 54rem; }
+.bars figcaption { font-size: var(--step-1); font-weight: 700; font-stretch: var(--wide); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: 0; color: var(--ink-2); font-size: var(--step--1); }
+.legend li { display: inline-flex; gap: var(--space-2); align-items: center; }
+.legend span { width: 12px; height: 12px; display: inline-block; border-radius: 2px; }
+.group { display: grid; gap: 5px; }
+.groupName { font-weight: 600; }
+.groupName span { font-weight: 400; color: var(--ink-3); font-size: var(--step--1); margin-left: var(--space-2); }
+.bar { display: grid; grid-template-columns: 1fr 5.5rem; gap: var(--space-3); align-items: center; }
+.track { height: 14px; display: block; }
+.fill { display: block; height: 100%; border-radius: 0 4px 4px 0; }

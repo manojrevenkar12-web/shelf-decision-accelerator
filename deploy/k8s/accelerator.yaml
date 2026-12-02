@@ -1,0 +1,92 @@
+# One namespace per retailer keeps client data apart; this is the northfield-grocer namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sda-northfield-grocer
+  labels: {app.kubernetes.io/part-of: shelf-decision-accelerator, client: northfield-grocer}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sda
+  namespace: sda-northfield-grocer
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111111111111:role/sda-northfield-grocer   # from terraform output
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: artifacts, namespace: sda-northfield-grocer}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}
+---
+# Nightly: onboard the export, retrain, choose service levels, write tomorrow's order plan.
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: plan, namespace: sda-northfield-grocer}
+spec:
+  schedule: "15 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: sda
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: plan
+              image: ghcr.io/manojrevenkar12-web/shelf-decision-accelerator:latest
+              args: ["sda", "plan", "northfield-grocer"]
+              resources: {requests: {cpu: "2", memory: 3Gi}, limits: {memory: 4Gi}}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+              volumeMounts: [{name: artifacts, mountPath: /data/artifacts}, {name: tmp, mountPath: /tmp}]
+          volumes:
+            - {name: artifacts, persistentVolumeClaim: {claimName: artifacts}}
+            - {name: tmp, emptyDir: {}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api, namespace: sda-northfield-grocer}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: sda-api}}
+  template:
+    metadata:
+      labels: {app: sda-api}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8870", prometheus.io/path: /metrics}
+    spec:
+      serviceAccountName: sda
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: api
+          image: ghcr.io/manojrevenkar12-web/shelf-decision-accelerator:latest
+          ports: [{containerPort: 8870}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8870}, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /healthz, port: 8870}, periodSeconds: 30}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: artifacts, mountPath: /data/artifacts, readOnly: true}, {name: tmp, mountPath: /tmp}]
+      volumes:
+        - {name: artifacts, persistentVolumeClaim: {claimName: artifacts}}
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: api, namespace: sda-northfield-grocer}
+spec:
+  selector: {app: sda-api}
+  ports: [{port: 80, targetPort: 8870}]
+---
+# Only the namespace's own pods and the ingress controller may reach the API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: api-ingress, namespace: sda-northfield-grocer}
+spec:
+  podSelector: {matchLabels: {app: sda-api}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ingress-nginx}}

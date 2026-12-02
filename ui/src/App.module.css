@@ -1,0 +1,7 @@
+.page { max-width: var(--page); margin: 0 auto; padding: var(--space-7) var(--space-5) var(--space-8); }
+.header { display: grid; gap: var(--space-4); padding-bottom: var(--space-6); border-bottom: 1px solid var(--rule-strong); }
+.kicker { color: var(--fresh); font-weight: 700; font-stretch: var(--wide); }
+.h1 { font-size: var(--step-4); font-weight: 850; letter-spacing: -0.025em; max-width: 19ch; margin-top: var(--space-2); }
+.lede { margin-top: var(--space-4); font-size: var(--step-1); color: var(--ink-2); max-width: var(--measure); }
+.meta { color: var(--ink-3); font-size: var(--step--1); max-width: 90ch; }
+.footer { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--rule); color: var(--ink-3); font-size: var(--step--1); }

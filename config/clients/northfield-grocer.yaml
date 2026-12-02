@@ -1,0 +1,26 @@
+# Client settings and data contract. A new retailer is onboarded by writing one of these files.
+client: northfield-grocer
+name: Northfield Grocer
+vertical: grocery
+stores: 12
+products: 60
+order_days: [0, 1, 2, 3, 4, 5]   # orders every day but Sunday
+lead_time_days: 1
+dispersion: 8.0                   # negative-binomial k of daily demand
+categories:
+  bakery:   {share: 0.25, base: [6, 30], shelf_life: 2, cost: [0.4, 1.2], margin: 0.45, promo_rate: 0.04, elasticity: [1.2, 2.2], pack: 6}
+  produce:  {share: 0.3,  base: [8, 40], shelf_life: 5, cost: [0.3, 1.5], margin: 0.4,  promo_rate: 0.05, elasticity: [1.5, 2.5], pack: 10}
+  dairy:    {share: 0.25, base: [10, 45], shelf_life: 7, cost: [0.5, 2.0], margin: 0.3, promo_rate: 0.05, elasticity: [1.5, 3.0], pack: 12}
+  ambient:  {share: 0.2,  base: [4, 20], shelf_life: 0, cost: [0.6, 3.0], margin: 0.35, promo_rate: 0.06, elasticity: [2.0, 3.5], pack: 12}
+contract:
+  columns: {store: STORE_NO, product: SKU, date: TRADE_DATE, quantity: QTY, unit: UOM, price: SELL_PRICE, promo: PROMO_IND, stock: SOH, line_id: LINE_ID}
+  date_format: "%d/%m/%Y"
+  promo_true: ["1"]
+  price_scale: 1.0
+  returns: negative_rows           # refunds arrive as negative quantity rows
+  dedupe_on: [line_id]             # some days the export is sent twice
+  missing_rows: zero_if_trading    # a missing row on a trading day means nothing sold
+quirks:
+  duplicate_day_rate: 0.012
+  return_rate: 0.004
+  live_unit_change: {category: bakery, day: 42}   # bakery silently switches to cases, still labelled EA

@@ -1,0 +1,55 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python: ["3.12", "3.13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts && ruff format --check src tests scripts
+      - run: mypy
+      - run: pytest -q
+  heldout-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml numpy
+      - run: python scripts/lock.py --check
+  terraform:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: deploy/terraform}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check
+      - run: terraform init -backend=false
+      - run: terraform validate
+  ui:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sda .
+      - run: docker run -d -p 8870:8870 --name sda sda
+      - run: |
+          for i in $(seq 1 30); do curl -fs localhost:8870/healthz && exit 0; sleep 1; done
+          docker logs sda; exit 1
+      - run: curl -fs localhost:8870/v1/clients

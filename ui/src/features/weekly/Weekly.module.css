@@ -1,0 +1,18 @@
+.fig { margin: 0; display: grid; gap: var(--space-3); max-width: 56rem; }
+.fig figcaption { font-size: var(--step-1); font-weight: 700; font-stretch: var(--wide); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: 0; color: var(--ink-2); font-size: var(--step--1); }
+.legend li { display: inline-flex; gap: var(--space-2); align-items: center; }
+.legend span { width: 14px; height: 3px; display: inline-block; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--rule); }
+.tick { fill: var(--ink-3); font-size: 11px; font-family: var(--font); }
+.mark { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+.markLabel { fill: var(--ink-2); font-size: 11px; font-family: var(--font); }
+.cross { stroke: var(--ink-3); }
+.tip {
+  position: absolute; top: 0; transform: translate(-50%, -100%);
+  display: grid; gap: 1px; padding: var(--space-2) var(--space-3);
+  background: var(--ink); color: var(--surface); font-size: var(--step--1); border-radius: var(--radius);
+  pointer-events: none; white-space: nowrap;
+}

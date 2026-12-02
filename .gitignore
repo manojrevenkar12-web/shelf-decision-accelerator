@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+results/dev.json
+results/*.runs.json
+artifacts/
+ui/node_modules/
+ui/dist/
+*.tsbuildinfo
+.env
+.terraform/
+*.tfstate*
+results/parts/

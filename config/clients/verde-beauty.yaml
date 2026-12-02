@@ -1,0 +1,23 @@
+client: verde-beauty
+name: Verde Beauty
+vertical: beauty
+stores: 10
+products: 60
+order_days: [0, 3]                # Monday and Thursday
+lead_time_days: 3
+dispersion: 3.5
+categories:
+  skincare: {share: 0.35, base: [1.0, 8.0], shelf_life: 0, cost: [3, 18], margin: 0.55, promo_rate: 0.1, elasticity: [1.5, 2.8], pack: 6}
+  haircare: {share: 0.25, base: [1.5, 10.0], shelf_life: 0, cost: [2, 9], margin: 0.5, promo_rate: 0.1, elasticity: [1.5, 2.8], pack: 6}
+  fragrance: {share: 0.15, base: [0.3, 2.5], shelf_life: 0, cost: [12, 45], margin: 0.6, promo_rate: 0.06, elasticity: [1.5, 2.5], pack: 3}
+  cosmetics: {share: 0.25, base: [0.8, 6.0], shelf_life: 0, cost: [2, 14], margin: 0.6, promo_rate: 0.12, elasticity: [1.5, 3.0], pack: 6}
+contract:
+  columns: {store: StoreId, product: ItemCode, date: Date, quantity: UnitsSold, unit: null, price: PricePence, promo: Promo, stock: StockOnHand, line_id: RecordId}
+  date_format: "%Y%m%d"
+  promo_true: ["Y"]
+  price_scale: 0.01                 # prices arrive in pence
+  returns: none
+  dedupe_on: [line_id]
+  missing_rows: unknown             # missing rows are feed outages, not zero sales
+quirks:
+  outage_rate: 0.03                 # store-days whose rows never arrive

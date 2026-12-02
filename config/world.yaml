@@ -1,0 +1,17 @@
+# The simulated world: what is true, and what each retailer's export gets wrong.
+# Nothing here is measured at a real retailer; values are chosen to be plausible.
+start_date: "2024-06-03"        # a Monday
+history_days: 728               # two years the retailer hands over
+live_days: 84                   # twelve weeks the accelerator runs on
+holidays:                       # day-of-year windows with extra demand, per vertical
+  grocery: {christmas: [354, 359, 1.7], easter: [97, 100, 1.25], summer_bank: [238, 240, 1.15]}
+  home: {spring: [80, 140, 1.35], summer_bank: [238, 240, 1.5], christmas: [345, 358, 0.7]}
+  beauty: {christmas: [330, 358, 1.8], valentines: [40, 45, 1.4]}
+weekday_profile:                # Monday first
+  grocery: [0.85, 0.82, 0.88, 0.95, 1.18, 1.32, 1.0]
+  home: [0.78, 0.74, 0.76, 0.82, 0.95, 1.55, 1.4]
+  beauty: [0.86, 0.84, 0.9, 0.98, 1.12, 1.35, 0.95]
+launch_share: 0.15              # products that launch part-way through history
+shocks:                         # store-level demand shifts during the live weeks
+  - {vertical: grocery, day: 28, factor: 0.62, what: "a competitor opens next door"}
+  - {vertical: beauty, day: 35, factor: 1.35, what: "a new shopping centre opens nearby"}

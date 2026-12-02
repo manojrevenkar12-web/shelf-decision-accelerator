@@ -1,0 +1,15 @@
+.wrap { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+.tableWrap { overflow-x: auto; min-width: 0; }
+.table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+.table caption { text-align: left; color: var(--ink-3); font-size: var(--step--1); padding-bottom: var(--space-3); }
+.table th, .table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.table thead th { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+.table thead th:global(.num) { text-align: right; }
+.table tbody th { font-weight: 600; }
+.table td:global(.num) { text-align: right; white-space: nowrap; font-size: var(--step-1); }
+.what { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--step--1); }
+.zero { color: var(--ink-3); }
+.incident { border-left: 4px solid var(--lost); background: var(--surface); padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-3); }
+.incident h3 { font-size: var(--step-1); }
+.cost { font-weight: 600; }

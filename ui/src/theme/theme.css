@@ -1,0 +1,67 @@
+/* Aisle palette: cool shelf-grey page, one green for the accelerator, a slate blue for the
+   buyer's rule, amber for the proof of concept, red for an empty shelf, aubergine for waste.
+   Validated with the dataviz palette checker (lightness, chroma, CVD, contrast). */
+:root {
+  --paper: #eef2ef;
+  --surface: #ffffff;
+  --ink: #15211b;
+  --ink-2: #46564d;
+  --ink-3: #6f7f76;
+  --rule: #d4ddd7;
+  --rule-strong: #9fb0a6;
+  --band: #e1eae4;
+
+  --fresh: #0e7a5a;
+  --fresh-tint: #d6ece3;
+  --buyer: #3f6fc4;
+  --poc: #c27b12;
+  --lost: #c8323b;
+  --waste: #7a4fb0;
+
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --wide: 112%;
+  --narrow: 78%;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.4rem, 5.2vw, 4.1rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5.5rem;
+
+  --measure: 64ch;
+  --page: 1180px;
+  --radius: 3px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-quick: 180ms;
+  --dur-standard: 280ms;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, h4 { margin: 0; font-stretch: var(--wide); line-height: 1.12; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--buyer); outline-offset: 2px; }
+.num { text-align: right; font-stretch: var(--narrow); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
